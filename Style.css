@@ -1,0 +1,90 @@
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #a8edea, #049496);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  font-family: 'Poppins', sans-serif;
+  overflow: hidden;
+}
+
+.banner {
+  text-align: center;
+}
+
+.logo {
+  width: 120px;
+  height: 120px;
+  background-color: #00bfa6;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-weight: bold;
+  font-size: 18px;
+  box-shadow: 0 0 20px rgba(0, 191, 166, 0.6);
+  animation: aparecer 3s ease-in-out forwards, flotar 3s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+/* Este efecto se nos mostrara cuando pase el cursor */
+.logo:hover {
+  background-color: #20e0c2;
+  transform: scale(1.1) rotateY(10deg);
+  box-shadow: 0 0 30px rgba(0, 255, 200, 0.8);
+  transition: all 0.3s ease;
+}
+
+/* Animación  de crecer y rotar */
+@keyframes aparecer {
+  0% {
+    transform: scale(0) rotate3d(0, 1, 0, 0deg);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1) rotate3d(0, 1, 0, 360deg);
+    opacity: 1;
+  }
+}
+
+/* Agruamos los componentes de la animacion */
+@keyframes flotar {
+  0%, 100% {
+    transform: translateY(0) rotate3d(0, 1, 0, 360deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate3d(0, 1, 0, 360deg);
+  }
+}
+
+h1 {
+  color: #004d47;
+  margin-top: 20px;
+  font-size: 1.8rem;
+  letter-spacing: 1px;
+}
+
+/* Aqui aseguramos la ompatibilidad con otros navegadores */
+@-webkit-keyframes aparecer {
+  0% {
+    -webkit-transform: scale(0) rotate3d(0, 1, 0, 0deg);
+    opacity: 0;
+  }
+  100% {
+    -webkit-transform: scale(1) rotate3d(0, 1, 0, 360deg);
+    opacity: 1;
+  }
+}
+
+@-webkit-keyframes flotar {
+  0%, 100% {
+    -webkit-transform: translateY(0) rotate3d(0, 1, 0, 360deg);
+  }
+  50% {
+    -webkit-transform: translateY(-10px) rotate3d(0, 1, 0, 360deg);
+  }
+}
